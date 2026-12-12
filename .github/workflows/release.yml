@@ -1,0 +1,28 @@
+# Makes a release zip when a tag like v0.1.0 is pushed (it must match the Version line).
+# Then ask Honest to release it: Honest checks it and puts it on updates.honest-resources.com,
+# and the church's site updates within the hour. This repo never publishes to a site itself.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check and zip
+        run: |
+          set -e
+          main=$(ls */*.php | while read f; do d=$(dirname "$f"); [ "$f" = "$d/$d.php" ] && echo "$f"; done | head -1)
+          slug=$(dirname "$main")
+          version=$(grep -m1 -E '^\s*\*\s*Version:' "$main" | sed -E 's/.*Version:\s*//; s/\s+$//')
+          [ "v$version" = "${GITHUB_REF_NAME}" ] || { echo "::error::The tag is ${GITHUB_REF_NAME} but $main says Version: $version."; exit 1; }
+          python3 tests/check_addon.py "$slug"
+          zip -rq "$slug.zip" "$slug" -x '*.DS_Store'
+          echo "SLUG=$slug" >> "$GITHUB_ENV"
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "$SLUG.zip" --title "$SLUG $GITHUB_REF_NAME" --notes "Ask Honest to release this to the church's site."

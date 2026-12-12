@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""Give the add-on its own name. Run once, straight after copying the template.
+
+Usage: bin/rename <slug> "<Plugin Name>" "<Church name>"
+Example: bin/rename hillside-extras "Hillside Extras" "Hillside Chapel"
+
+The slug is lower case with dashes and never starts beacon-, honest- or nbc-. It becomes the
+folder, the main file, and the prefix for everything (hillside_extras_, Hillside_Extras_).
+"""
+import os, re, sys
+
+if len(sys.argv) != 4:
+    sys.exit(__doc__)
+slug, name, church = sys.argv[1], sys.argv[2], sys.argv[3]
+if not re.match(r'^[a-z0-9][a-z0-9-]{1,48}[a-z0-9]$', slug) or re.match(r'^(beacon|honest|nbc)-', slug):
+    sys.exit('The slug must be lower case with dashes, and not start beacon-, honest- or nbc-.')
+root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+old = 'church-extras'
+if not os.path.isdir(os.path.join(root, old)):
+    sys.exit('Already renamed: there is no church-extras folder.')
+snake, title = slug.replace('-', '_'), '_'.join(w.capitalize() for w in slug.split('-'))
+swaps = [('church-extras', slug), ('church_extras', snake), ('CHURCH_EXTRAS', snake.upper()), ('Church_Extras', title),
+         ('Plugin Name: Church Extras', 'Plugin Name: ' + name), ('Honest Add-on: Your Church', 'Honest Add-on: ' + church)]
+for d, dirs, files in os.walk(root):
+    dirs[:] = [x for x in dirs if x != '.git']
+    for f in files:
+        if f.endswith(('.php', '.css', '.js', '.md', '.yml')) and f != 'rename':
+            p = os.path.join(d, f)
+            s = open(p, encoding='utf-8').read()
+            t = s
+            for a, b in swaps:
+                t = t.replace(a, b)
+            if t != s:
+                open(p, 'w', encoding='utf-8').write(t)
+os.rename(os.path.join(root, old, old + '.php'), os.path.join(root, old, slug + '.php'))
+os.rename(os.path.join(root, old), os.path.join(root, slug))
+print(f'Renamed to {slug} ({name}, for {church}). Now run: python3 tests/check_addon.py {slug}')

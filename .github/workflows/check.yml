@@ -1,0 +1,17 @@
+# Runs the add-on rules on every push and pull request. Honest runs the same checks before
+# releasing, so a failure here would stop the release too.
+name: Check
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP syntax
+        run: find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
+      - name: Add-on rules
+        run: |
+          for main in */*.php; do
+            dir=$(dirname "$main")
+            [ "$main" = "$dir/$dir.php" ] && python3 tests/check_addon.py "$dir"
+          done

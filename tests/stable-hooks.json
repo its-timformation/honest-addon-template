@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "since": "Honest Core 0.8.0",
+ "hooks": {
+  "beacon_brand_default_record": {
+   "kind": "filter",
+   "area": "Brand",
+   "use": "Give a church a starting palette, type or logo."
+  },
+  "beacon_brand_saved": {
+   "kind": "action",
+   "area": "Brand",
+   "use": "Do something when the church saves its brand."
+  },
+  "beacon_font_faces": {
+   "kind": "filter",
+   "area": "Brand",
+   "use": "Add the church's own font files."
+  },
+  "beacon_church_default": {
+   "kind": "filter",
+   "area": "Church details",
+   "use": "Fill in details the church hasn't typed yet."
+  },
+  "beacon_page_descriptions": {
+   "kind": "filter",
+   "area": "Search and sharing",
+   "use": "Set search descriptions for the add-on's pages."
+  },
+  "beacon_share_map": {
+   "kind": "filter",
+   "area": "Search and sharing",
+   "use": "Give its pages their own share pictures."
+  },
+  "beacon_search_types": {
+   "kind": "filter",
+   "area": "Search",
+   "use": "Include its own kinds of post in site search."
+  },
+  "beacon_placeholder_scene": {
+   "kind": "filter",
+   "area": "Pictures",
+   "use": "Choose which placeholder picture a block shows."
+  },
+  "beacon_admin_jobs": {
+   "kind": "filter",
+   "area": "Dashboard",
+   "use": "Add a button to the dashboard's usual jobs."
+  },
+  "beacon_admin_lines": {
+   "kind": "filter",
+   "area": "Dashboard",
+   "use": "Add the church's own lines to the sign-in panel."
+  },
+  "beacon_wo_changed": {
+   "kind": "action",
+   "area": "What's On",
+   "use": "Do something when the calendar's dates change."
+  },
+  "honest_addons": {
+   "kind": "filter",
+   "area": "Honest Plugins",
+   "use": "Describe the add-on on Honest Plugins: line, what stops if it's off, settings page."
+  }
+ },
+ "functions": {
+  "beacon_brand": "The church's brand record: palette, look and corners.",
+  "beacon_tokens": "The --beacon-* values, for the add-on's own CSS.",
+  "beacon_church": "Name, address, times and contacts. Read address_short and the contact lines: they work whether the church uses set boxes or writes its details freeform.",
+  "beacon_logo": "The church's logo, cleaned, for light or dark backgrounds.",
+  "beacon_sections_scheme_attrs": "The section's colour classes, for a block that takes the section colours.",
+  "beacon_sm_talks": "The church's talks: title, date, speaker, series, audio and video.",
+  "beacon_wo_source": "Where What's On reads its dates from.",
+  "beacon_colour_options": "The section colours a block can offer (key => label), for the block's own Colour control."
+ },
+ "elementor_category": "beacon",
+ "constants": [
+  "HONEST_HOOKS_VERSION"
+ ]
+}
